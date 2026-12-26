@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>МИНУС 13,5</title>
+<style>
+:root{--bg:#0b1220;--line:#2b3d56;--txt:#edf4ff;--muted:#91a3bb;--mint:#64e0b4;--blue:#83b1ff;--red:#ff8290}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(850px 420px at 85% -10%,#254360,transparent 60%),var(--bg);color:var(--txt);font:15px/1.45 system-ui,Segoe UI,Arial}.wrap{max-width:1120px;margin:auto;padding:22px 16px 50px}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{background:linear-gradient(135deg,var(--mint),var(--blue));color:#061522;font-weight:900;border-radius:15px;padding:12px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--mint);font-weight:800}h1{font-size:21px;margin:2px 0}h2{font-size:16px;margin:0 0 14px}.muted,.hint{color:var(--muted);font-size:12px}.status{font-size:11px;color:var(--mint);text-align:right}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}.card{background:linear-gradient(145deg,#17263c,#111c2d);border:1px solid var(--line);border-radius:20px;padding:19px;min-width:0}.hero{grid-column:1/-1;display:grid;grid-template-columns:1fr 190px;align-items:center}.weight{font-size:clamp(42px,8vw,64px);font-weight:850;letter-spacing:-2px;margin:7px 0}.weight small{font-size:18px;color:var(--muted)}.progress{height:12px;background:#2b3b52;border-radius:20px;overflow:hidden;margin:16px 0 8px}.progress div{height:100%;background:linear-gradient(90deg,var(--mint),var(--blue));width:0;transition:.3s}.stats{display:flex;gap:25px;flex-wrap:wrap}.stats b{display:block;font-size:18px}.stats span{font-size:10px;color:var(--muted)}.ring{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--mint) 0deg,#2b3b52 0deg);display:grid;place-items:center;margin:auto;position:relative}.ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#142137}.ring div{z-index:1;text-align:center}.ring b{display:block;font-size:30px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field input,.field textarea{width:100%;border:1px solid #344963;border-radius:10px;background:#0b1627;color:var(--txt);padding:11px;font:inherit}.field textarea{min-height:72px;resize:vertical}.full{grid-column:1/-1}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:800;background:linear-gradient(100deg,var(--mint),var(--blue));color:#071522;cursor:pointer}.btn.alt{background:#273a53;color:var(--txt);border:1px solid #415875}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chart{height:210px}.chart svg{width:100%;height:100%}.hint{margin-top:11px}.notice{border:1px solid #3a536f;background:#10233a;padding:11px;border-radius:12px;font-size:12px;color:#bfd0e5;margin-top:14px}.history{display:grid;gap:8px;max-height:310px;overflow:auto}.entry{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px;background:#0c1829;border:1px solid #293d56;border-radius:11px;font-size:12px}.entry button{border:0;background:none;color:var(--red);font-size:17px;cursor:pointer}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#dcfff1;color:#08271d;padding:10px 16px;border-radius:25px;opacity:0;transition:.2s;font-weight:700}.toast.show{opacity:1}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.ring{width:125px;height:125px}.ring b{font-size:25px}.card{padding:16px}.top .muted{max-width:110px;text-align:right}.fields{gap:9px}}
+</style></head><body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">−13,5</div><div><div class="eyebrow">ЛИЧНЫЙ ПРОЕКТ ДО ОТПУСКА</div><h1>МИНУС 13,5</h1></div></div><div><div class="status" id="sync">● подключение…</div><div class="muted">Цель: 4 марта 2027</div></div></header>
+<div class="grid">
+<section class="card hero"><div><div class="eyebrow">ТВОЙ ТЕКУЩИЙ ВЕС</div><div class="weight"><span id="current">107,5</span> <small>кг</small></div><div class="muted">Последнее утреннее измерение</div><div class="progress"><div id="bar"></div></div><div class="stats"><div><b id="lost">0,0 кг</b><span>СБРОШЕНО</span></div><div><b>94,0 кг</b><span>ЦЕЛЬ</span></div><div><b id="left">13,5 кг</b><span>ОСТАЛОСЬ</span></div></div></div><div class="ring" id="ring"><div><b id="pct">0%</b><span class="muted">ПУТЬ К ЦЕЛИ</span></div></div></section>
+<section class="card"><div class="row"><h2>📈 Динамика веса</h2><span class="eyebrow">УТРО</span></div><div class="chart" id="chart"><div class="muted">Добавь первое измерение — появится график.</div></div><div class="hint">Оценивай тенденцию за недели, а не отдельные скачки.</div></section>
+<section class="card"><div class="row"><h2>✍️ Записать день</h2><span class="eyebrow">ДНЕВНИК</span></div><div class="fields">
+<div class="field"><label>Дата</label><input id="date" type="date"></div><div class="field"><label>Вес утром, кг</label><input id="morning" type="number" min="30" max="300" step=".1" placeholder="107.5"></div>
+<div class="field"><label>Вес вечером, кг</label><input id="evening" type="number" min="30" max="300" step=".1" placeholder="необязательно"></div><div class="field"><label>Шаги за день</label><input id="steps" type="number" min="0" max="100000" step="100" placeholder="например 3500"></div>
+<div class="field"><label>Сон ночью, часов</label><input id="sleep" type="number" min="0" max="24" step=".5" placeholder="например 6"></div><div class="field full"><label>Заметки: питание, самочувствие</label><textarea id="notes" placeholder="Например: обычный ужин, воды достаточно…"></textarea></div></div>
+<div class="actions"><button class="btn" id="save">Сохранить день</button><button class="btn alt" id="clear">Очистить</button></div><div class="hint">Записи хранятся в файле на компьютере и доступны с телефона в той же Wi-Fi сети.</div></section>
+<section class="card"><h2>🏅 Твои показатели</h2><div class="stats"><div><b id="days">0</b><span>ДНЕЙ С ЗАПИСЯМИ</span></div><div><b id="avgsteps">—</b><span>СРЕДНЕ ШАГОВ</span></div><div><b id="avgsleep">—</b><span>СРЕДНЕ СНА</span></div></div><div class="notice" id="tip">Начни с одной записи. Не нужно делать всё идеально — важна регулярность.</div></section>
+<section class="card full"><div class="row"><h2>🗓 История записей</h2><span class="eyebrow" id="count">0 ЗАПИСЕЙ</span></div><div class="history" id="history"><div class="muted">Пока записей нет.</div></div><div class="actions"><button class="btn alt" id="export">Экспорт резервной копии</button><label class="btn alt" for="importfile">Импорт копии</label><input id="importfile" type="file" accept="application/json" hidden></div></section>
+</div><div class="hint" style="text-align:center;margin-top:18px">МИНУС 13,5 · Личный трекер веса</div></main><div class="toast" id="toast">Сохранено</div>
+<script>
+const $=id=>document.getElementById(id), target=94, startWeight=107.5; let records=[];
+const fmt=n=>Number(n).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
+$('date').value=new Date().toLocaleDateString('en-CA');
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1700)}
+async function load(){try{let r=await fetch('/api/data',{cache:'no-store'});if(!r.ok)throw Error();records=await r.json();$('sync').textContent='● связь с компьютером есть';$('sync').style.color='var(--mint)';render()}catch(e){$('sync').textContent='● нет связи с компьютером';$('sync').style.color='var(--red)';$('tip').textContent='Проверь, что сервер запущен на компьютере и оба устройства подключены к одной Wi-Fi сети.'}}
+async function saveAll(){try{let r=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(records)});if(!r.ok)throw Error();$('sync').textContent='● сохранено на компьютере';$('sync').style.color='var(--mint)';return true}catch(e){toast('Нет связи с компьютером');return false}}
+function render(){
+ records.sort((a,b)=>a.date.localeCompare(b.date));
+ const valid=records.filter(x=>x.morning!==''&&x.morning!=null&&Number.isFinite(+x.morning)&&+x.morning>0);
+ const latest=valid.at(-1), current=latest?+latest.morning:startWeight;
+ const lost=startWeight-current, pct=Math.max(0,Math.min(100,lost/(startWeight-target)*100));
+ $('current').textContent=fmt(current);$('lost').textContent=fmt(lost)+' кг';$('left').textContent=fmt(Math.max(0,current-target))+' кг';
+ $('bar').style.width=pct+'%';$('pct').textContent=Math.round(pct)+'%';$('ring').style.background=`conic-gradient(var(--mint) ${pct*3.6}deg,#2b3b52 0deg)`;
+ $('days').textContent=records.length;$('count').textContent=records.length+' ЗАПИСЕЙ';
+ const sv=records.filter(x=>x.steps!==''&&x.steps!=null&&Number.isFinite(+x.steps));
+ const sl=records.filter(x=>x.sleep!==''&&x.sleep!=null&&Number.isFinite(+x.sleep));
+ $('avgsteps').textContent=sv.length?Math.round(sv.reduce((a,x)=>a+(+x.steps),0)/sv.length).toLocaleString('ru-RU'):'—';
+ $('avgsleep').textContent=sl.length?(sl.reduce((a,x)=>a+(+x.sleep),0)/sl.length).toFixed(1).replace('.',',')+' ч':'—';
+ $('tip').textContent=valid.length<2?'Добавь ещё пару утренних измерений — график покажет тенденцию.':(current<=target?'Цель достигнута. Поддерживай комфортный режим!':'Хорошая работа. Смотри на недельную динамику и не пытайся ускорять процесс голодовками.');
+ drawChart(valid);
+ $('history').innerHTML=records.length?records.slice().reverse().map(x=>`<div class="entry"><div><b>${x.date}</b><div class="muted">${x.notes||'Без заметок'}</div></div><div>${x.morning?fmt(+x.morning)+' кг':'—'}<div class="muted">${x.steps!==''&&x.steps!=null?Number(x.steps).toLocaleString('ru-RU')+' шагов':''}</div></div><button title="Удалить запись" data-del="${x.date}">×</button></div>`).join(''):'<div class="muted">Пока записей нет.</div>';
+}
+function drawChart(a){
+ if(a.length<2){$('chart').innerHTML='<div class="muted" style="padding-top:55px;text-align:center">Добавь минимум два утренних измерения,<br>чтобы увидеть линию веса.</div>';return}
+ const vals=a.map(x=>+x.morning), min=Math.min(...vals,target)-.8,max=Math.max(...vals,startWeight)+.8, W=520,H=190, x=i=>25+i*(W-50)/(vals.length-1), y=v=>12+(max-v)*(H-35)/(max-min);
+ const pts=vals.map((v,i)=>`${x(i)},${y(v)}`).join(' '), targetY=y(target);
+ $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="25" y1="${targetY}" x2="${W-25}" y2="${targetY}" stroke="#64e0b4" stroke-dasharray="5 5" opacity=".8"/><polyline points="${pts}" fill="none" stroke="#83b1ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#64e0b4"/>`).join('')}<text x="27" y="12" class="muted" fill="#91a3bb" font-size="10">${fmt(max)} кг</text><text x="27" y="${H-3}" fill="#91a3bb" font-size="10">${fmt(min)} кг</text><text x="${W-80}" y="${targetY-6}" fill="#64e0b4" font-size="10">цель 94</text></svg>`;
+}
+$('save').onclick=async()=>{
+ const date=$('date').value;if(!date){toast('Выбери дату');return}
+ const vals={morning:$('morning').value,evening:$('evening').value,steps:$('steps').value,sleep:$('sleep').value,notes:$('notes').value.trim()};
+ if(!Object.values(vals).some(v=>v!=='')){toast('Заполни хотя бы одно поле');return}
+ const idx=records.findIndex(x=>x.date===date), item={date,...vals};
+ if(idx>=0)records[idx]=item;else records.push(item);
+ if(await saveAll()){render();toast('День сохранён');}
+};
+$('clear').onclick=()=>{['morning','evening','steps','sleep','notes'].forEach(id=>$(id).value='')};
+$('history').onclick=async e=>{const d=e.target.dataset.del;if(d&&confirm('Удалить запись за '+d+'?')){records=records.filter(x=>x.date!==d);if(await saveAll())render()}};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='minus-13-5-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error();records=data;if(await saveAll()){render();toast('Копия импортирована')}}catch(err){toast('Не удалось прочитать копию')}e.target.value=''};
+load();
+</script></body></html>
